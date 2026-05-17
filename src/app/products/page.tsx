@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export const revalidate = 20;
 
-export default async function ProductsPage({searchParams}: {searchParams: Promise<{ ["max-price"]?: string }>}) {
+export default async function ProductsPage({searchParams}: {searchParams: Promise<{ ["max-price"]?: string; sort?: string }>}) {
   const params = await searchParams;
 
   // TODO: Consider switching back to API
@@ -25,7 +25,7 @@ export default async function ProductsPage({searchParams}: {searchParams: Promis
       <Filter/>
 
       <Suspense fallback={<Loading />}>
-        <ProductsList filter={params["max-price"]} />
+        <ProductsList filter={params["max-price"]} sort={params.sort} />
       </Suspense>
     </div>
   );

@@ -1,0 +1,28 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Victory Shopper",
+      "email": "shopper@example.com",
+      "phone": "+20 100 000 0000",
+      "address": "Cairo, Egypt"
+    }
+  ],
+  "orders": [
+    {
+      "id": "VS-1001",
+      "userId": 1,
+      "date": "2026-05-01",
+      "status": "Delivered",
+      "total": 187.95
+    },
+    {
+      "id": "VS-1002",
+      "userId": 1,
+      "date": "2026-05-09",
+      "status": "Processing",
+      "total": 72.94
+    }
+  ],
+  "wishlist": []
+}

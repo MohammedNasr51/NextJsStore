@@ -1,5 +1,8 @@
+"use client";
+
 import Link from "next/link";
 import NavLink from "./NavLink";
+import { signOut, useSession } from "next-auth/react";
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -8,9 +11,9 @@ const navLinks = [
   { href: "/cart", label: "Cart" },
 ];
 export default function Navbar() {
-  // HINT: Use usePathname from 'next/navigation' to determine the active link
-  // and apply the "active" or "text-primary" class to the corresponding Link.
-  // const pathname = usePathname();
+  const { data: session, status } = useSession();
+  const isAuthenticated = status === "authenticated";
+  const sessionLabel = session?.user?.name ?? session?.user?.email ?? "Account";
 
   return (
     <div className="navbar bg-base-100 shadow-md px-4 md:px-8 sticky top-0 z-50">
@@ -29,7 +32,29 @@ export default function Navbar() {
               {link.label}
             </NavLink>
           ))}
+          {isAuthenticated && (
+            <NavLink href="/profile">Profile</NavLink>
+          )}
         </ul>
+      </div>
+      <div className="hidden md:flex items-center gap-2 ml-4">
+        {isAuthenticated ? (
+          <>
+            <span className="text-sm text-base-content/70 max-w-32 truncate">
+              {sessionLabel}
+            </span>
+            <button
+              className="btn btn-outline btn-sm"
+              onClick={() => signOut({ callbackUrl: "/" })}
+            >
+              Sign out
+            </button>
+          </>
+        ) : (
+          <Link href="/login" className="btn btn-primary btn-sm">
+            Sign in
+          </Link>
+        )}
       </div>
       <div className="flex-none md:hidden dropdown dropdown-end">
         <div tabIndex={0} role="button" className="btn btn-ghost btn-circle">
@@ -57,6 +82,16 @@ export default function Navbar() {
               {link.label}
             </NavLink>
           ))}
+          {isAuthenticated && <NavLink href="/profile">Profile</NavLink>}
+          <li>
+            {isAuthenticated ? (
+              <button onClick={() => signOut({ callbackUrl: "/" })}>
+                Sign out
+              </button>
+            ) : (
+              <Link href="/login">Sign in</Link>
+            )}
+          </li>
         </ul>
       </div>
     </div>
